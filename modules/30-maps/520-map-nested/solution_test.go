@@ -21,3 +21,12 @@ func TestSetUserSetting(t *testing.T) {
 	assert.Equal(t, "light", settings["bob"]["theme"])
 	assert.Len(t, settings, 2)
 }
+
+func TestSetUserSettingNilMap(t *testing.T) {
+	settings := map[string]map[string]string{
+		"bob": nil,
+	}
+
+	SetUserSetting(settings, "bob", "theme", "light")
+	assert.Equal(t, "light", settings["bob"]["theme"])
+}
