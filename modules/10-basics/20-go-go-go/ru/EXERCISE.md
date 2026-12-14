@@ -1,17 +1,27 @@
-Написать интересный код самостоятельно на текущем уровне будет затруднительно, поэтому скопируйте код ниже и запустите его.
+Написать интересный код самостоятельно на текущем уровне будет затруднительно, поэтому замените код в редакторе кодом ниже и запустите его. Программе нужны пакеты `fmt`, `strconv` и `sync`, поэтому код начинается с их импорта.
 
 ```go
-wg := sync.WaitGroup{}
+package main
 
-for i := range 3 {
-	wg.Add(1)
-	go func() {
-		fmt.Println("Go! " + strconv.Itoa(i))
-		wg.Done()
-	}()
+import (
+	"fmt"
+	"strconv"
+	"sync"
+)
+
+func main() {
+	wg := sync.WaitGroup{}
+
+	for i := range 3 {
+		wg.Add(1)
+		go func() {
+			fmt.Println("Go! " + strconv.Itoa(i))
+			wg.Done()
+		}()
+	}
+
+	wg.Wait()
 }
-
-wg.Wait()
 ```
 
 Что делает этот код:
